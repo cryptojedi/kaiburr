@@ -120,10 +120,10 @@ $f(8)$, at $k=7$, $18$, and $24$ respectively, which follow from these choices.
 \end{table}
 
 To get tighter estimates, we also run all eight attacks of the lattice estimator (\cref{sec:preliminaries}) on the three
-selected parameter sets. \cref{tab:estimator} summarizes the results. For
-\kaiburr-1792, the cheapest attack is the dual-hybrid attack at $2^{467.3}$, below the
-$479$ bits from the \kyber scripts, which do not model hybrid attacks. For \kaiburr-4608 and \kaiburr-6144, the cheapest
-attack is BDD, at $2^{1268.9}$ and $2^{1694.3}$, which is $12$ and $23$ bits below their Core-SVP estimates.
+selected parameter sets. \cref{tab:estimator} summarizes the results. For all three parameter sets, the cheapest
+attack is the dual-hybrid attack, at $2^{467.3}$, $2^{1193.9}$, and $2^{1593.6}$ for \kaiburr-1792, \kaiburr-4608, and
+\kaiburr-6144, which is $12$, $87$, and $123$ bits below their Core-SVP estimates from the \kyber scripts, which do not
+model hybrid attacks.
 
 \begin{table}[h]
     \centering
@@ -138,11 +138,11 @@ attack is BDD, at $2^{1268.9}$ and $2^{1694.3}$, which is $12$ and $23$ bits bel
         Attack & \makecell[r]{\kaiburr-\\1792} & \makecell[r]{\kaiburr-\\4608} & \makecell[r]{\kaiburr-\\6144} \\
         \midrule
         uSVP            & 494.0          & 1275.5          & 1701.0 \\
-        BDD             & 488.7          & \textbf{1268.9}  & \textbf{1694.3} \\
+        BDD             & 488.7          & 1268.9          & 1694.3 \\
         BDD hybrid      & 488.7          & 1268.9          & 1694.3 \\
-        BDD MITM hybrid & 883.0          & 2411.1          & 3265.2 \\
-        dual            & 519.8          & 1400.8          & -- \\
-        dual hybrid     & \textbf{467.3}  & 1458.3          & 2120.4 \\
+        BDD MITM hybrid & 929.4          & 2357.2          & 3114.5 \\
+        dual            & 519.8          & 1343.1          & 1790.9 \\
+        dual hybrid     & \textbf{467.3}  & \textbf{1193.9}  & \textbf{1593.6} \\
         coded BKW       & --             & --              & -- \\
         Arora--Ge (GB)  & $\infty$       & $\infty$        & $\infty$ \\
         \bottomrule
@@ -169,8 +169,8 @@ size set to $16384$.}
 Scheme & \makecell{Core-SVP\\(class./quant.)} & \makecell{Lattice\\est.} & pk (bytes) & ct (bytes) & pk+ct (bytes) \\
 \midrule
 \kaiburr-1792 & 479 / 434   & 467.3  & 2720  & 3072  & 5792  \\
-\kaiburr-4608 & 1281 / 1162 & 1268.9 & 6944  & 7296  & 14240 \\
-\kaiburr-6144 & 1717 / 1557 & 1694.3 & 9248  & 9600  & 18848 \\
+\kaiburr-4608 & 1281 / 1162 & 1193.9 & 6944  & 7296  & 14240 \\
+\kaiburr-6144 & 1717 / 1557 & 1593.6 & 9248  & 9600  & 18848 \\
 \midrule
 FrodoKEM-640  & --          & 162.9  & 9616  & 9720  & 19336 \\
 FrodoKEM-976  & --          & 225.2  & 15632 & 15744 & 31376 \\
