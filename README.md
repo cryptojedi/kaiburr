@@ -197,21 +197,20 @@ usvp                 :: rop: ≈2^494.0, red: ≈2^494.0, δ: 1.001388, β: 1651
 
 where `rop` is the $\log_2$ cost of the attack in Table 3. The estimator prints only attacks with a finite
 cost, and prints `bdd_hybrid` and `bdd_mitm_hybrid` only if they are cheaper than `bdd` and `bdd_hybrid`
-respectively. So for each set you will see lines for `usvp`, `bdd`, `dual` (except Kaiburr-6144) and
-`dual_hybrid`, but not for `bdd_hybrid`, `bdd_mitm_hybrid` or `arora-gb`. Attacks that crash are reported as
-`Algorithm ... failed with ...`. This is expected for `CodedBKW` (`bkw`) on all three sets (`Calling ceil() on
-infinity or NaN`) and for `dual` on Kaiburr-6144 (`Numerical result out of range`).
+respectively. So for each set you will see lines for `usvp`, `bdd`, `dual` and `dual_hybrid`, but not for
+`bdd_hybrid`, `bdd_mitm_hybrid` or `arora-gb`. Attacks that crash are reported as `Algorithm ... failed with ...`.
+This is expected for `CodedBKW` (`bkw`) on all three sets (`Calling ceil() on infinity or NaN`).
 
 The printed costs should match Table 3 of the paper:
 
 | Attack | Kaiburr-1792 | Kaiburr-4608 | Kaiburr-6144 |
 |---|---|---|---|
 | `usvp`            | 494.0     | 1275.5     | 1701.0     |
-| `bdd`             | 488.7     | **1268.9** | **1694.3** |
+| `bdd`             | 488.7     | 1268.9     | 1694.3     |
 | `bdd_hybrid`      | 488.7 (not printed) | 1268.9 (not printed) | 1694.3 (not printed) |
-| `bdd_mitm_hybrid` | 883.0 (not printed) | 2411.1 (not printed) | 3265.2 (not printed) |
-| `dual`            | 519.8     | 1400.8     | fails      |
-| `dual_hybrid`     | **467.3** | 1458.3     | 2120.4     |
+| `bdd_mitm_hybrid` | 929.4 (not printed) | 2357.2 (not printed) | 3114.5 (not printed) |
+| `dual`            | 519.8     | 1343.1     | 1790.9     |
+| `dual_hybrid`     | **467.3** | **1193.9** | **1593.6** |
 | `bkw`             | fails     | fails      | fails      |
 | `arora-gb`        | ∞ (not printed) | ∞ (not printed) | ∞ (not printed) |
 
