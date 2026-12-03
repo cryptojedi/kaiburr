@@ -5,7 +5,7 @@ In this section, we show that removing compression turns the decryption-failure 
 formally verified bound\footnote{Removing compression also removes a step that is costly to mask in ML-KEM decapsulation, which
 existing work avoids with a comparison technique~\cite{TCHES:BGRSV21}. We do not study masking for \kaiburr further in this paper.}.
 
-\paragraph{Why compression is the obstruction.}
+\paragraph{Compression and provable bounds.}
 In the noise expression for ML-KEM,
 $\tilde{n} = \mathbf{e}^T\mathbf{r} - \mathbf{s}^T\mathbf{e}_1 - \mathbf{s}^T\mathbf{c}_u + e_2 + c_v$ (\cref{sec:preliminaries}),
 every term except the rounding errors $\mathbf{c}_u$ and $c_v$ has a coefficient distribution that can be computed exactly.
@@ -17,7 +17,7 @@ thresholded $\mathbf{s}^T\mathbf{c}_u$ term. Because this ignores cancellation b
 for ML-KEM-768 is $2^{-80}$ (plus an MLWE term), against $2^{-164}$ under the heuristic, a gap of about 84 bits. FrodoKEM does not compress
 ciphertexts and has no such gap.
 
-\paragraph{What we prove.}
+\paragraph{Provable bounds for \kaiburr.}
 We adapt the EasyCrypt framework of~\cite{CCS:BKLSS25}, including its theory of distributions over the ring and its OCaml
 implementation for computing a sound upper bound on the final tail probability, to \kaiburr. For each parameter set, we
 prove that for every adversary that receives both the public and the secret key and chooses the message, decryption fails with
