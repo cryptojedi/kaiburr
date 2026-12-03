@@ -63,10 +63,11 @@ to FrodoKEM offers additional \emph{post-quantum} security at a very low cost.
 We note that the quantum algorithm discussed in Section~\ref{sec:introduction} is not practical
 for the parameter sets of ML-KEM, and neither the algorithm nor the companion results change the concrete security estimates
 of ML-KEM or FrodoKEM. Since its running time grows far more than exponentially in the module rank $k$, scaling $k$,
-as \kaiburr does, makes the algorithm progressively less effective. If these attacks later improve to the point of practical relevance for ML-KEM, higher-rank parameter
-sets such as those of \kaiburr would still remain considerably out of reach. Furthermore, even if the dependence of its running time on
-the rank were substantially improved, the algorithm would still likely not beat generic attacks at \kaiburr's ranks. If this or similar
-structural attacks nevertheless became relevant for \kaiburr, an unstructured scheme, i.e., FrodoKEM, in the hybrids discussed next
+as \kaiburr does, makes the algorithm progressively less effective. If these attacks later improve to the point of practical 
+relevance for ML-KEM, higher-rank parameter sets such as those of \kaiburr would still remain considerably out of reach. 
+Furthermore, even if the dependence of its running time on the rank were substantially improved, e.g., to quadratic, the 
+algorithm would still likely not beat generic attacks at \kaiburr's ranks. In the case that this or similar structural 
+attacks nevertheless become relevant for \kaiburr, an unstructured scheme, i.e., FrodoKEM, in the hybrids discussed next
 provides protection independent of algebraic structure.
 
 \paragraph{FrodoKEM vs. FrodoKEM$+$\kaiburr hybrids.}
