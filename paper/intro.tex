@@ -13,7 +13,7 @@ NLNCSA~\cite{frodokem-news} and recently standardized by ISO~\cite{frodoiso}.
 
 \paragraph{Structure, margin, and diversity.}The efficiency-vs.-conservatism framing bundles together two notions of conservatism that concern different classes of attacks.
 The first arises from the choice of the hardness assumption: FrodoKEM is based on unstructured LWE to avoid
-a hypothetical attack that would exploit the algebraic structure of ring/module LWE but not apply directly to plain LWE.
+a hypothetical \emph{practical} attack that would exploit the algebraic structure of ring/module LWE but not apply directly to plain LWE.
 The second is the security margin a scheme carries above its target level, which protects against advances in the best known attacks,
 such as improved lattice reduction, dual attacks, or sharper cost models. Such advances (e.g. hypothetical major advances of ~\cite{AC:GuoJoh21,matzov2022lwe,C:CMST25,cryptoeprint:2026/2386}) would affect the concrete security of every
 lattice scheme at its current parameters, including FrodoKEM.
@@ -23,6 +23,20 @@ since a break of LWE could still leave HQC secure. However, it is not entirely c
 Recent work has shown connections between lattice and code-based cryptanalysis, 
 including adaptations of lattice-sieving techniques to codes~\cite{EC:DEEK24}. The quasi-cyclic structure of HQC has also been noted to 
 have important parallels with the ring and module structures used in structured lattice schemes~\cite{hqc-forum}.
+
+\paragraph{Recent structural cryptanalysis.}
+Up until recently, concrete structural attacks required special rings or moduli \cite{C:ELOS15}, overstretched parameters \cite{C:AlbBaiDuc16,EC:KirFou17}, or 
+rank-one (ideal) lattices \cite{EC:CDPR16,EC:CraDucWes17}; see also \cite{EC:MPPW24} for the related module-LIP. The recent quantum algorithm of \cite{Anthropic26} 
+instead applies, asymptotically, to Module-LWE over power-of-two cyclotomic rings $\mathbb{Z}[x]/(x^n+1)$, the structure used in ML-KEM. 
+Its proven running time is quasi-polynomial in the ring degree $n$ but \emph{far more} than exponential in the module rank $k$: 
+compared with the $2^{O(kn)}$ baseline, it is roughly $2^{O(k^4(k^2+\log n)^2)}$. For schemes that fix $n$ and scale $k$, as ML-KEM does, 
+this is a poor trade-off that becomes worse as the rank increases. Indeed, the algorithm itself has been described as
+galactic and not practical for any of the parameter sets of ML-KEM~\cite[Sec.~9.6]{Anthropic26}. No comparable algorithm is known for plain LWE, for which these 
+bounds give no sub-exponential algorithm; moreover, companion works released alongside it \cite{Anthropic26b,Anthropic26c,Anthropic26d} 
+tighten the worst-case to average-case reductions for unstructured lattice problems such as 
+LWE and SIS. Together, these asymptotic results increase confidence in the unstructured LWE assumption relative to structured ones; see 
+Section~\ref{sec:discussion} for a discussion of their implications for post-quantum deployments.
+
 
 %\paragraph{Security margin.}Of all these hedges, increasing the margin has the longest proven track record. For computationally secure schemes, a concrete security estimate is the cost
 %of the best attack known at the time, and such estimates evolve as cryptanalysis matures. The standard response has been to increase
@@ -36,9 +50,10 @@ have important parallels with the ring and module structures used in structured 
 %so no scheme can withstand advances in cryptanalysis indefinitely simply by scaling its parameters. For LWE-family KEMs there is a further constraint, since the parameters 
 %that determine security also control the decryption failure probability, so increasing the noise for higher lattice security necessarily affects correctness.
 
-\paragraph{Combining schemes.}Since margin comes at a growing cost, and it is impossible to predict which of the (hypothetical) breakthroughs above is most likely,
-a natural response is also to combine schemes.
-Hybrid key exchange, which combines two KEMs so that an attacker has to break both~\cite{PKC:GiaHeuPoe18,PQCRYPTO:BBFGS19},
+\paragraph{Combining schemes.}
+Even though structured lattices now appear asymptotically weaker, it remains impossible to predict which, if any, of the
+breakthroughs above (structural or generic) will become practical. Since additional margin comes at a growing cost, a sensible 
+strategy is to combine schemes. Hybrid key exchange, which combines two KEMs so that an attacker has to break both~\cite{PKC:GiaHeuPoe18,PQCRYPTO:BBFGS19},
 is already standard practice in the post-quantum transition, where it typically pairs a post-quantum KEM with a classical one,
 as in the X25519+ML-KEM combinations now deployed in TLS~\cite{tls-hybrid}. There, the classical component is a safety net, as
 post-quantum schemes are younger and have received less cryptanalytic scrutiny than their classical counterparts.
