@@ -20,7 +20,7 @@ probability shows up as part of the attacker's advantage in the security proofs 
 %an attacker can only minimally improve its chances of success by choosing
 %a message and that it is possible to move to a purely statistical 
 %(information-theoretic) notion. 
-Throughout the paper we require this
+Throughout the paper, we require this
 failure probability $\delta$ to be smaller than $2^{-128}$; this is also
 in line with the standardized parameter sets of ML-KEM, which reach the
 highest value for ML-KEM-512 at $\delta = 2^{-138.8}$~\cite[Table~1]{fips203}.
@@ -33,7 +33,7 @@ For \kaiburr we are able to prove tight non-heuristic bounds because
 \kaiburr does not use any ciphertext compression. 
 We discuss this in more detail in \cref{sec:verification}.
 
-The results of our analysis are shown in \cref{tab:cbd-baseline}; we see
+The results of our analysis are shown in \cref{tab:cbd-baseline}. We see
 that our failure-probability upper bound of $2^{-128}$ 
 holds at $k=7$ ($2^{-133.7}$ by the scripts, $2^{-133}$
 machine-checked) but fails at $k=8$ ($2^{-116.8}$ and $2^{-116}$, 

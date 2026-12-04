@@ -13,10 +13,9 @@ and results in a different scheme altogether. We choose not to change $q$ for th
 
 This is not to say that $k$ is the only parameter that can be modified. We focus on changes that preserve the \emph{essence} of \kyber:
 the ring $\mathbb{Z}_q[X]/(X^{256}+1)$, the NTT implementation and its
-constants, and the existing analysis framework. 
-%The module rank $k$ qualifies trivially. So does the error distribution. 
-The noise, however, only affects the secret and error terms and does not interact with the arithmetic structure or the NTT, and so 
-it can be replaced without altering the core implementation. The noise affects only the MLWE hardness estimates and the 
+constants, and the existing analysis framework. The noise distribution is another parameter that can be modified 
+within these constraints. Changing the noise distribution doesn't require changes to the arithmetic structure or the NTT, allowing us to
+retain the highly optimized core implementation. It does, however, require reevaluating MLWE hardness estimates and the 
 decryption-failure probability, both of which can be recomputed through the same scripts. 
 
 To scale past $k=7$, we need a noise knob that pushes the failure-driving part of the error back down as $k$ grows, while preserving 
@@ -62,7 +61,8 @@ $$ which matches $\mathrm{CBD}_2$, the noise distribution used by ML-KEM-768 and
 mass vanishes and $f(t)$ approaches $\mathrm{CBD}_1$.
 
 \subsection{Finer control over the noise}
-A key property of $f(t)$ is that increasing $t$ reduces the probability of the $\pm2$ terms exponentially while leaving the $\pm1$ mass unchanged. This gives finer control over the noise than the standard centered binomial
+A key property of $f(t)$ is that increasing $t$ reduces the probability of the $\pm2$ terms exponentially while leaving the $\pm1$ mass unchanged. 
+This gives finer control over the noise than the standard centered binomial
 choices. In particular, $\mathrm{CBD}_1$ and $\mathrm{CBD}_2$ have standard deviations $\sqrt{0.5}$ and $1$, 
 respectively, with no centered binomial parameter providing an intermediate distribution.
 
@@ -73,18 +73,18 @@ while keeping the $\pm1$ contribution fixed.
 
 \subsection{Selecting $t$}
 Since $t$ is the number of uniform bits per sample, vectorization-friendly
-values are natural, especially for AVX2 implementations (see \cref{sec:implementation}). As shown above, $t=4$ recovers the $\mathrm{CBD}_2$ distribution, so it serves
+values are natural, especially for AVX2 implementations (see \cref{sec:implementation}). As shown above, $t=4$ recovers the 
+$\mathrm{CBD}_2$ distribution, so it serves
 as our anchor. Notice that $t=8$ consumes exactly one PRF byte per coefficient, meaning it
 admits one-byte-per-coefficient SIMD packing without cross-byte bit-splitting.
-Our third choice, $t=6$, sits in the middle and does not share the byte-alignment of $t=4$ or $t=8$. It is nonetheless interesting relative to $t=8$, for two reasons.
-First, it retains more of the $\pm2$ tail, giving a higher standard deviation and more security per dimension.
+Our third choice, $t=6$, sits in the middle and does not share the byte-alignment of $t=4$ or $t=8$. It is nonetheless interesting relative to $t=8$, 
+for two reasons. First, it retains more of the $\pm2$ tail, giving a higher standard deviation and more security per dimension.
 Second, it spends fewer PRF bytes per coefficient ($0.75$ vs.\ $1$), which is relevant on platforms \emph{without} Keccak acceleration.
 For each choice of $t$, we pick the highest $k$ satisfying the failure probability bound of $2^{-128}$, staying within the communication budget of
 FrodoKEM-640. 
 
 We use FrodoKEM-640 as our baseline for parameter selection and comparison throughout the paper because it is the 
-smallest FrodoKEM parameter set (NIST Level 1) and hence imposes the tightest communication budget of 9,616 public-key 
-bytes and 9,720 ciphertext bytes. This gives us 
+smallest FrodoKEM parameter set (NIST Level 1) and hence imposes the tightest communication budget (see Table~\ref{tab:size-comparison}). This gives us 
 a restrictive baseline for asking how much security margin \kaiburr can achieve within the communication cost 
 of an unstructured lattice-based KEM.
 
@@ -187,12 +187,9 @@ against NIST's category 1/3/5 targets. They are not directly comparable to
 either lattice figure, as HQC is a code-based scheme.}
 
 \subsection{The ceiling of the family}
-The family $f(t)$ is not unbounded. The lightest noise it can
-produce is its limit $f(\infty)$, with $\Pr[\pm 1]=\tfrac14$,
-$\Pr[0]=\tfrac12$, $\Pr[\pm 2]=0$, and minimal variance
-$\sigma^2=0.5$. At $n=256$ and $q=3329$, the failure probability crosses
-$2^{-128}$ at $k=30$, so $k=29$ is the largest rank that $f(t)$ can
-support (\cref{tab:theoretical-ceiling}). Reaching higher
+The family $f(t)$ is not unbounded. The lightest noise it can produce is its limit $f(\infty)$, with $\Pr[\pm 1]=\tfrac14$,
+$\Pr[0]=\tfrac12$, $\Pr[\pm 2]=0$, and minimal variance $\sigma^2=0.5$. At $n=256$ and $q=3329$, the failure probability crosses
+$2^{-128}$ at $k=30$, so $k=29$ is the largest rank that $f(t)$ can support (\cref{tab:theoretical-ceiling}). Reaching higher
 security levels would require another change, such as changing the noise family or modifying $q$ or $n$.
 
 \begin{table}[h]

@@ -27,7 +27,7 @@ Randomness comes from Linux \texttt{getrandom}. FrodoKEM and \kaiburr call it wi
 so that syscall is inside the measured region. HQC instead draws randomness from a SHAKE-256 PRNG that the
 caller must seed; we seed it once from \texttt{getrandom} before timing begins, so HQC's timings exclude the syscall%
 \footnote{Each implementation keeps the
-randomness handling of its upstream codebase; we chose not to modify HQC.
+randomness handling of its upstream codebase, so we chose not to modify HQC.
 This also \emph{slightly} favors HQC in our comparison.}.
 
 The benchmark results are reported separately for each processor. Results for the Intel Core i7-6700K (Skylake),
@@ -233,29 +233,21 @@ HQC-5 & \cite{hqc-github} &
 \end{tabular}
 \end{table*}
 
-Our benchmarks show that \kaiburr is faster than FrodoKEM-640 across every
-\textbf{operation}, \textbf{parameter set}, \textbf{implementation}, and \textbf{machine}.
- \kaiburr-1792 is $21.5$--$28.0\times$ faster, \kaiburr-4608 is $4.2$--$5.3\times$ faster, and \kaiburr-6144 is
-$2.4$--$3.1\times$ faster than FrodoKEM-640.
+\paragraph{\kaiburr vs. FrodoKEM.}
+Our benchmarks show that \kaiburr is faster than FrodoKEM-640 across every \emph{operation}, \emph{parameter set}, 
+\emph{implementation}, and \emph{machine}. \kaiburr-1792 is $21.5$--$28.0\times$ faster, \kaiburr-4608 is $4.2$--$5.3\times$ faster, 
+and \kaiburr-6144 is $2.4$--$3.1\times$ faster than FrodoKEM-640.
 
-Which \kaiburr implementation is faster depends on the microarchitecture: Jasmin beats C/asm in every
-operation on Skylake and Coffee Lake (by 3.6--13.1\%), while C/asm beats Jasmin in every operation on
-Raptor Lake (by 9.2--14.0\%).
+\paragraph{C/asm vs. Jasmin.}
+Which \kaiburr implementation is faster depends on the microarchitecture. Jasmin outperforms C/asm in every operation on Skylake and 
+Coffee Lake by $3.6$--$13.1\%$, while C/asm outperforms Jasmin in every operation on Raptor Lake by $9.2$--$14.0\%$.
 
-From \kaiburr-1792 ($k=7$) to \kaiburr-4608 ($k=18$) to \kaiburr-6144 ($k=24$), C/asm KeyGen grows by
-${\approx}5.2\times$ and ${\approx}1.7\times$ on all three machines, which lies between the growth of $k$
-($2.57\times$, $1.33\times$) and of $k^2$ ($6.61\times$, $1.78\times$).
-
-On Coffee Lake, \kaiburr-1792 takes $2.5$--$2.6\times$ the cycles of ML-KEM-1024 in every operation, for both
-C/asm and Jasmin, which is expected. From $k=4$ to $k=7$, $k$ grows by $1.75\times$ and $k^2$ by
-$3.06\times$, and the ratio lies between the two, just as it does across \kaiburr parameter sets.
-
-\kaiburr-1792 is faster than HQC-5 in every operation on every machine (C/asm: $64$--$90$\% fewer cycles).
-At matching indices (\kaiburr-1792/HQC-1, \kaiburr-4608/HQC-3, \kaiburr-6144/HQC-5), the comparison
-depends on the operation. With C/asm, HQC KeyGen is $1.7$--$3.9\times$ faster, and HQC Enc is $1.6$--$2.0\times$ faster
-for the two larger parameter sets. On the other hand, decapsulation, which is HQC's most expensive operation, favors \kaiburr
-meaningfully: \kaiburr-1792 is $2.3\times$ faster than HQC-1, \kaiburr-6144 is $1.2\times$ faster than HQC-5, and
-\kaiburr-4608 is within 2\% of HQC-3.
+\paragraph{\kaiburr vs. HQC.}
+\kaiburr-1792 is faster than HQC-5 in every operation on every machine, requiring $64$--$90\%$ fewer cycles with C/asm. At 
+matching parameter indices (\kaiburr-1792/HQC-1, \kaiburr-4608/HQC-3, and \kaiburr-6144/HQC-5), however, the comparison depends on the operation. 
+With C/asm, HQC KeyGen is $1.7$--$3.9\times$ faster, while HQC Enc is $1.6$--$2.0\times$ faster for the two larger parameter sets. 
+Decapsulation, on the other hand, favors \kaiburr since \kaiburr-1792 is $2.3\times$ faster than HQC-1, \kaiburr-6144 is $1.2\times$ faster than HQC-5, 
+and \kaiburr-4608 is within $2\%$ of HQC-3.
 
 %Interquartile ranges are below 2\% of the median for every measurement.
 
@@ -265,7 +257,7 @@ We additionally benchmark the ACC implementation on Pavona's cycle-accurate RTL 
 deterministic, so repeated runs on the same input are cycle-identical. We therefore run each operation once on a 
 fixed input (all-zero randomness) rather than reporting a median and interquartile range. To obtain per-operation costs, 
 we build the keypair--encapsulate--decapsulate round trip three times, terminating after KeyGen, after Enc, 
-and after Dec, giving total cycle counts $M_1$, $M_2$, $M_3$; then $\mathrm{KeyGen}=M_1$, $\mathrm{Enc}=M_2-M_1$, 
+and after Dec, giving total cycle counts $M_1$, $M_2$, $M_3$, then $\mathrm{KeyGen}=M_1$, $\mathrm{Enc}=M_2-M_1$, 
 and $\mathrm{Dec}=M_3-M_2$. Results are shown in \cref{tab:acc}%
 \footnote{To the best of our knowledge, there is no publicly available implementation of FrodoKEM on ACC, so we omit this comparison.}.
 \begin{table}[h]
